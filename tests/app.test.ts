@@ -53,6 +53,16 @@ describe('SideNote app', () => {
     await tick()
   }
 
+  it('inherits the host theme instead of forcing its own', async () => {
+    document.documentElement.dataset.theme = 'dark'
+    await mount()
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(root.querySelector('.sn-app')?.hasAttribute('data-theme')).toBe(false)
+    expect((root.querySelector('.sn-app') as HTMLElement).style.background).toBe('')
+    document.documentElement.dataset.theme = 'light'
+    expect(document.documentElement.dataset.theme).toBe('light')
+  })
+
   it('renders the compact shell with default categories', async () => {
     await mount()
     expect(root.querySelector('.sn-brand-name')?.textContent).toBe('SideNote')

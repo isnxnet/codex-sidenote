@@ -92,7 +92,7 @@ npm install
 npm run typecheck
 npm test              # shared jsdom suite
 npm run build         # plugin/mcp/server.mjs + plugin/ui/panel.html
-node tests/smoke.mjs  # end-to-end MCP protocol check (14 assertions)
+node tests/smoke.mjs  # end-to-end MCP protocol check (18 assertions)
 ```
 
 `src/shared` is the canonical shared source for both SideNote editions. Change it

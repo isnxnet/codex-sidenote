@@ -128,8 +128,34 @@ try {
   }))
   check('AI can create a Markdown note', !agentNote.isError && agentNote.content[0].text.includes('Agent note'))
 
-  const tasks = unwrap(await rpc('tools/call', { name: 'sidenote_list_tasks', arguments: { filter: 'open' } }))
-  check('Markdown checklists become tasks', !tasks.isError && tasks.content[0].text.includes('first task'))
+  const created = JSON.parse(agentNote.content[0].text)
+  const read = unwrap(await rpc('tools/call', { name: 'sidenote_read_note', arguments: { id: created.id } }))
+  check('AI can read a single note', !read.isError && read.content[0].text.includes('first task'))
+
+  const updated = unwrap(await rpc('tools/call', {
+    name: 'sidenote_update_note',
+    arguments: { id: created.id, title: 'Renamed by agent', pinned: true },
+  }))
+  check('AI can update a note', !updated.isError && updated.content[0].text.includes('Renamed by agent'))
+
+  const openTasks = JSON.parse(unwrap(await rpc('tools/call', {
+    name: 'sidenote_list_tasks',
+    arguments: { filter: 'open' },
+  })).content[0].text).tasks
+  const target = openTasks.find((task) => task.text === 'first task')
+  check('list_tasks exposes task ids', Boolean(target?.id && target?.noteId))
+
+  const completed = unwrap(await rpc('tools/call', {
+    name: 'sidenote_update_task',
+    arguments: { noteId: target.noteId, taskId: target.id, checked: true, priority: 'high' },
+  }))
+  check('AI can complete a task', !completed.isError)
+
+  const after = JSON.parse(unwrap(await rpc('tools/call', {
+    name: 'sidenote_list_tasks',
+    arguments: { filter: 'open' },
+  })).content[0].text).tasks
+  check('completed tasks leave the open filter', !after.some((task) => task.id === target.id))
 
   const reloaded = unwrap(await rpc('tools/call', { name: 'sidenote_ui_load', arguments: { token } }))
   check('writes survive a reload', JSON.parse(reloaded.content[0].text).database.notes.length >= 2)
