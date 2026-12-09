@@ -1,0 +1,27 @@
+{
+  "name": "sidenote",
+  "version": "0.1.0",
+  "description": "A lightweight side panel notepad with checklists, categories and local-first storage.",
+  "author": {
+    "name": "SideNote"
+  },
+  "homepage": "https://github.com/isnxnet/codex-sidenote",
+  "repository": "https://github.com/isnxnet/codex-sidenote",
+  "license": "MIT",
+  "keywords": ["notes", "notepad", "tasks", "checklist", "sidenote"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "SideNote",
+    "shortDescription": "A quiet notepad next to your conversation.",
+    "longDescription": "SideNote opens a compact notepad panel with rich text, categories, checklists and tasks. Notes are stored locally, save automatically and never leave your machine unless you explicitly send them to the conversation.",
+    "developerName": "SideNote",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/isnxnet/codex-sidenote",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg",
+    "brandColor": "#E88F72",
+    "screenshots": []
+  }
+}
